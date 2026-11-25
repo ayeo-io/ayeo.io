@@ -69,6 +69,7 @@ Window > Agent Log in Scope lists what agents asked and what they were told, and
 
 - It never empties the Trash. An agent that asks is refused; only the person does that, in Finder or in Scope.
 - It never moves anything without your answer to that proposal.
+- It never opens a folder that iCloud Drive, OneDrive, Dropbox or another service keeps online-only, so asking about the disk downloads nothing. The answer names each such folder as not read.
 - It never runs a command. The way back for each entry is yours or the agent's to run.
 - It never talks to the network, and it reads only the folder you chose.
 
