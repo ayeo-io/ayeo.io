@@ -1,6 +1,6 @@
 # Scope privacy policy
 
-Last updated: 17 November 2026
+Last updated: 25 November 2026
 
 Scope is a disk space analyser for macOS, made by Ayeo Ltd. This policy explains what Scope does with your data. The short version: Scope collects nothing, sends nothing and has no way to do either.
 
@@ -16,7 +16,9 @@ To explain the space a scan did not find, Scope reads the disk's volume figures 
 
 If you also install Scope for agents, the separate connector, it writes a log of what agents asked at `~/Library/Application Support/Scope/agent-log.jsonl`. Scope reads that log to show it in Window > Agent Log, and writes nothing to it.
 
-Scope never reads the contents of your files. It reads their metadata only.
+Before it moves an entry to the Trash, Scope asks macOS whether a cloud service such as iCloud Drive, OneDrive or Dropbox syncs it, so the sheet can warn you. It also reads `~/.dropbox/info.json`, the file in which Dropbox records where its folders are.
+
+Scope does not open your documents, photos, code or other files. It reads their metadata only. The files it does open are records that tools keep about folders: git's record of a worktree (its `.git` file, `HEAD` and log), the Dropbox record above, the agent log above, and `HIBERNATED.md`, the receipt Scope itself writes when you hibernate a project.
 
 ## What Scope stores
 

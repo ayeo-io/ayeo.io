@@ -6,7 +6,7 @@ Scope shows you where your disk has gone. This page answers the questions we get
 
 1. Open Scope. The picker lists your volumes with their used and free space.
 2. Choose a volume and press Scan. macOS asks you to confirm the folder once, because Scope runs in the App Sandbox and can only read what you grant it.
-3. The map appears within a second and fills in as the scan runs. Hover an entry to see its path, size, file count and date. Click a folder to zoom in; the breadcrumb takes you back up.
+3. The map appears within a second and fills in as the scan runs. Hover an entry to see its path, size, file count and date. Click a folder to zoom in, or pinch out over it; the breadcrumb takes you back up, and so does a pinch in.
 
 Scope keeps each finished scan, so the next time you open it your disk shows at once. Press ⌘R to scan again.
 
@@ -22,7 +22,7 @@ You can turn it off again at any time. Scope reads file names, sizes and dates o
 
 - **Size** is the space a file takes on disk, in allocated blocks, so it can differ from the size Finder shows for sparse or compressed files. Where clearing an entry would free less than its size, because a clone or hard link elsewhere shares its blocks, the info strip says what clearing frees.
 - **Colour by Depth** (⌘1) shows how deep each folder is. **Type** (⌘2) colours by kind: code, build output and caches, media, archives and images, apps, models and data. **Age** (⌘3) colours by modification date. **Clearable** (⌘4) picks out build output, package caches, virtual environments, agent worktrees and model stores that can be rebuilt, each with its way back. **Change** (⌘5) compares with a saved scan. **Growth** (⌘6) shows what is growing now while the volume is watched. **Origin** (⌘7) groups folders by the tool that wrote them.
-- The **3D map** (View > 3D Map, ⌥⌘3) shows the same disk as a platter of blocks. Drag to orbit, scroll or pinch to zoom, hold ⇧ or ⌥ and drag to pan, and press ⌥⌘0 to reset the camera. Each block's height is its size, or its age if you choose. The flat map and the 3D map share the same zoom, selection and filters.
+- The **3D map** (View > 3D Map, ⌥⌘3) shows the same disk as a platter of blocks. Drag to orbit. Pinch or turn the mouse wheel to zoom. Slide two fingers on the trackpad to pan, or hold ⇧ or ⌥ and drag, and press ⌥⌘0 to reset the camera. Each block's height is its size, or its age if you choose. The flat map and the 3D map share the same zoom, selection and filters.
 - The **sidebar** (⌥⌘S) lists folders by size as an outline. Its **Developer** view lists the projects on the disk, with what could be cleared in each and when you last worked on it.
 - **Filters** in the toolbar narrow the map by name, kind or age.
 - The summary above the map says what was found, what you could clear and how much of it comes back in under a minute, the size of the Trash, the space free and how many folders could not be read. Each part is a button that shows more.
@@ -39,7 +39,7 @@ The grey part of the capacity bar, and the "Elsewhere on this disk" tile in the 
 
 ## Freeing space
 
-- **Move to Trash** sends the item, or every item in a selection, to the macOS Trash. Press ⌘Z to put it back. The sheet names what the space comes back as, and warns before data macOS or your apps keep, and before a worktree with changes not yet committed. The space comes back when the Trash is emptied: choose Entry > Empty What Scope Moved… to remove what Scope moved there, after an alert, or empty the whole Trash in Finder. Scope never removes what it did not move.
+- **Move to Trash** sends the item, or every item in a selection, to the macOS Trash. Press ⌘Z to put it back. The sheet names what the space comes back as, and warns before a part of macOS, an app, or data and libraries your apps keep, and before a worktree with changes not yet committed. If the item is synced by iCloud Drive, OneDrive or Dropbox, the sheet says that the move deletes it from the service and from your other devices, and offers Reveal in Finder, where the service's own command frees the space and keeps the file. The space comes back when the Trash is emptied: choose Entry > Empty What Scope Moved… to remove what Scope moved there, after an alert, or empty the whole Trash in Finder. Scope never removes what it did not move.
 - **The way back.** Every clearable entry says what getting it back would cost: it rebuilds itself, one command, a build, or a download timed at the speed you set in Settings. Where the Trash would break the tool that owns a folder, such as an agent worktree or Docker's disk image, the sheet shows the tool's own command and **Copy Command** copies it. Scope never runs a command.
 - **Hibernate** (in the Developer view) moves a dormant project's rebuildable parts to the Trash, keeps your own files and anything not committed, and writes a receipt, `HIBERNATED.md`, at the top of the project with the build command. ⌘Z wakes it. A project is dormant when its own files have not changed for the days set in Settings (90 until you change it).
 - **Rescan Folder** (⌘R while zoomed in) scans one folder again and updates every size above it, so you do not rescan the whole volume after clearing something.

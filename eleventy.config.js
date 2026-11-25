@@ -12,6 +12,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("src/_headers");
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon.ico": "favicon.ico" });
+  // The connector page's download link is https://ayeo.io/scope/connector/scope.mcpb.
+  // The file is a release of Scope for agents from the ayeo-io/scope repository.
+  eleventyConfig.addPassthroughCopy("src/scope/connector/scope.mcpb");
 
   // Drafts (draft: true) show in `npm start` but never in the deployed build.
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
