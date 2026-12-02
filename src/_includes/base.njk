@@ -41,6 +41,7 @@
       <nav aria-label="Main">
         <a href="/#compass">Compass</a>
         <a href="/#teams">For teams</a>
+        <a href="/scope" {% if '/scope' in page.url %}aria-current="page"{% endif %}>Scope</a>
         <a href="/news/" {% if '/news/' in page.url %}aria-current="page"{% endif %}>News</a>
         <a href="{{ site.githubOrg }}">GitHub</a>
       </nav>

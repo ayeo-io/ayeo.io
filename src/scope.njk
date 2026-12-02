@@ -33,7 +33,7 @@ structuredData:
     menu link to /scope, /scope/support, /scope/accessibility and
     /scope/privacy, so keep those addresses. The download links are text:
     Apple's App Store badge has its own marketing rules. -#}
-{%- set appStore = "https://apps.apple.com/app/id6830725423" %}
+{%- set appStore = site.scope.appStore %}
 <article class="scope">
   <header class="band scope-hero">
     <div class="wrap">
@@ -45,6 +45,7 @@ structuredData:
       <p class="scope-lede">Scope scans a full SSD in under a minute and draws every folder as a map you can read: the worktrees, environments, model stores and caches that coding agents and local models leave behind, and everything else beside them. Find what takes the space, see what getting it back would cost, then send it to the Trash.</p>
       <div class="scope-cta">
         <a class="button" href="{{ appStore }}" target="_blank" rel="noopener">Download on the Mac App Store</a>
+        <a class="button quiet" href="{{ site.scope.connector }}">Get the MCP connector</a>
         <p>macOS 14 or later · One purchase, no subscription</p>
       </div>
       <img class="scope-shot" src="/assets/scope/1-map.png" alt="Scope's window showing a 1 TB volume as a treemap, with Users, Applications and Library as the largest rectangles, and a summary reading 100.5 GB you could clear, 57.1 GB of it in under a minute" width="1440" height="900">
@@ -162,6 +163,7 @@ structuredData:
 
       <div class="scope-cta">
         <a class="button" href="{{ appStore }}" target="_blank" rel="noopener">Download on the Mac App Store</a>
+        <a class="button quiet" href="{{ site.scope.connector }}">Get the MCP connector</a>
       </div>
     </div>
   </section>

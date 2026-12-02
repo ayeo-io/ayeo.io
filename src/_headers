@@ -12,3 +12,9 @@
 
 /assets/*
   Cache-Control: public, max-age=86400
+
+# .mcpb is not a known type, so without these headers the server sends no
+# Content-Type and browsers show the zip as text instead of saving it.
+/scope/connector/scope.mcpb
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="scope.mcpb"

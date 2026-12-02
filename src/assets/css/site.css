@@ -218,6 +218,7 @@ code, pre { font-family: var(--mono); font-size: 0.92em; }
 @media (min-width: 62rem) { .hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } .hero-copy { padding-top: 2.5rem; } }
 .product { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--ink); margin-bottom: 1.5rem; }
 .product .mark { color: var(--link); flex: none; width: 36px; height: 36px; }
+.product img.mark { border-radius: 8px; }
 .hero h1 { max-width: 13em; }
 .for-teams { margin: 1.25rem 0 0; font-size: var(--step--1); color: var(--ink-2); }
 

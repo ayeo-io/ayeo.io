@@ -15,4 +15,8 @@ export default {
     version: "7.0.0",
     released: "20 October 2026",
   },
+  scope: {
+    appStore: "https://apps.apple.com/app/id6830725423",
+    connector: "/scope/connector",
+  },
 };
