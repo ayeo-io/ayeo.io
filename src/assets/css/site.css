@@ -468,7 +468,7 @@ code, pre { font-family: var(--mono); font-size: 0.92em; }
 .brand .mark { width: 48px; height: 48px; display: block; color: #ffffff; }
 .masthead nav { display: flex; gap: clamp(0.75rem, 3vw, 1.5rem); font-weight: 500; font-size: 0.95rem; }
 .masthead nav a { color: #9bbad0; text-decoration: none; white-space: nowrap; }
-.masthead nav a:hover { color: #ffffff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; text-decoration-color: #10b981; }
+.masthead nav a:hover, .masthead nav a[aria-current="page"] { color: #ffffff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; text-decoration-color: #10b981; }
 .mast-right { display: flex; align-items: center; gap: 0.6rem; }
 .theme { display: inline-flex; align-items: center; gap: 0.4rem; font: 500 0.8rem/1 var(--sans); color: #eaf1f7; background: #1f547f; border: 1px solid #3f719a; border-radius: var(--radius-pill); padding: 0.4rem 0.7rem; cursor: pointer; white-space: nowrap; }
 .theme:hover { color: #ffffff; border-color: #10b981; }
