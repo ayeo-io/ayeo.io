@@ -1,6 +1,6 @@
 # Scope accessibility
 
-Last updated: 17 November 2026
+Last updated: 14 December 2026
 
 Scope follows the macOS accessibility settings rather than adding its own. This page says what each one does in Scope, and where the limits are. If something here does not work as described, email support@ayeo.io. Help > Accessibility in Scope opens this page from the app.
 
@@ -11,6 +11,8 @@ Scope follows the macOS accessibility settings rather than adding its own. This 
 - The chart rotor plays the folder you are in as an Audio Graph: its children by size, each named.
 - The sidebar lists every folder by size as a standard outline, so you can read the whole disk without the map.
 - The 3D map reads the same way: each block with an entry is a button with its name, size and kind, the selected block reads as selected, and the entry menu's items are the button's actions. The flat map is the default view.
+- In Flow, VoiceOver reads each bar as its name and size, and the chart rotor plays the bars as an Audio Graph. List is a standard table, which VoiceOver reads row by row.
+- The inspector is a group named "Inspector". Each row in its lists is one item, and its checkboxes are standard checkboxes. The Week by week chart plays as an Audio Graph.
 
 ## Voice Control
 
@@ -18,15 +20,17 @@ Map items are named by their folder or file name alone, so "Show names" offers "
 
 ## Keyboard
 
-Everything in the map works from the keyboard: arrow keys move, Return zooms in, Escape or ⌘↑ goes back up, Control-Return or the Menu key opens the item's menu, ⌘⌫ moves it to the Trash and ⌘Z puts it back. The View menu lists every shortcut.
+Everything in the map works from the keyboard: arrow keys move, Return zooms in, Escape or ⌘↑ goes back up, Space opens Quick Look, Control-Return or the Menu key opens the item's menu, ⌘⌫ moves it to the Trash and ⌘Z puts it back. The View menu lists every shortcut.
+
+The other views work the same way. In Flow the arrow keys choose a bar, and the inspector lists what is in it. In List the arrow keys move between rows, Space opens Quick Look and Escape goes back up. The inspector's rows and the search results are buttons, so Tab and Space reach them when Keyboard navigation is on in System Settings. Every toolbar item is also a menu command, so the toolbar can be hidden.
 
 ## Dark Mode
 
-Scope follows the system appearance. The window's backgrounds, its text and the keyboard focus ring are the system's own colours, so they follow your appearance and your accent colour as every Mac window does. The selected entry's ring in the map takes your accent colour where it stands out against the map, and Scope's own navy where it would not. Every colour in the map has a light and a dark value.
+Scope follows the system appearance. In the Classic look, the window's backgrounds and its text are the system's own colours. The Modern look, the default, has its own light and dark backgrounds and text colours, with stronger values when Increase Contrast is on. In both looks the keyboard focus ring is the system's, and buttons and the selected entry's ring take your accent colour where it stands out, and a blue or navy of Scope's own where it would not. Every colour in the map has a light and a dark value.
 
 ## Differentiate Without Colour
 
-With this setting on, each colour group in the map gets its own pattern as well as its colour: lines, dots or a grid for each file type and each age band. The legend shows the same patterns, and the info strip names the group in words.
+With this setting on, each colour group in the map gets its own pattern as well as its colour: lines, dots or a grid for each file type and each age band. The legend shows the same patterns, and the info strip names the group in words. In a narrow window the legend shows its swatches alone; hold the pointer over one to see its name.
 
 ## Increase Contrast
 
@@ -34,7 +38,11 @@ Text in the map reaches 4.5:1 against every fill by default and 7:1 with Increas
 
 ## Reduce Motion
 
-With this setting on, map items do not slide when the layout changes, a zoom fades instead of animating, the 3D map's blocks take their new heights at once, and the scanning spinner stands still.
+With this setting on, map items do not slide when the layout changes, a zoom fades instead of animating, the 3D map's blocks take their new heights at once, the start screen's moving lines stand still, and the scanning spinner stands still.
+
+## Reduce Transparency
+
+In the Modern look, the sidebar, the path bar and the info strip are drawn on a translucent material. With Reduce Transparency on, they are opaque and the window's background is plain.
 
 ## Text size
 

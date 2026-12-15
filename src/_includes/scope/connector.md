@@ -17,10 +17,10 @@ Runs on node 18 or later · Free · No account, no network
 ## What an agent can ask
 
 - **Does this job fit?** The free space, the budget you set ("leave 20 GB free"), and whether a job of a given size fits. When it does not, the largest entries that could be cleared, each with its way back.
-- **What did I leave?** What was written in the folder it worked in since it started: what could be cleared, with its way back, and your own files, which stay.
+- **What did I leave?** What was written in the folder it worked in since it started: what could be cleared, with its way back, and your own files, which stay. A worktree with changes that are not committed is marked as staying.
 - **What is filling the disk?** The folders that grew most since the last reading, by the tool that wrote them.
 - **Where is the rest?** The space the disk says is used that a scan did not find: the disk's other volumes with their use, the local snapshots by date, the folders Scope could not read, and what is left that Scope cannot name. It reads only, and removes no snapshot.
-- **What does this rule match?** What one of your standing orders matches now, with what clearing each entry frees and its way back. For an agent worktree, the agent asks git itself, so it knows exactly whether anything is left to commit and whether the branch was merged. It reads only: the weekly review in Scope is where you approve.
+- **What does this rule match?** What one of your standing orders matches now, with what clearing each entry frees and its way back. For an agent worktree, the agent asks git itself, so it knows exactly whether anything is left to commit and whether the branch was merged. The answer lists apart what the rule keeps, each with its reason, such as work that is not committed or a change in the last hour, and what is not old enough yet ("3 of 14 days"). It decides as the weekly review in Scope decides. It reads only: the weekly review in Scope is where you approve.
 - **Summarise this scan.** The same text Scope's File > Export Summary writes: the 300 largest folders as an outline that adds up to the total, the totals by clearable group and by origin, and what could not be read, so an agent elsewhere can reason about the disk from one message. With names hidden, each name you chose reads as a stand-in (`folder-12`, `project-3`), the same wherever it appears, and the names tools chose stay. It reads only, and sends nothing.
 - **May I clear this?** A proposal to move entries to the Trash. You see the proposal, its reason and what the Trash keeps, and you decide, each time. The agent cannot decide for you, and it cannot empty the Trash. If an entry is synced by iCloud Drive, OneDrive or Dropbox, the proposal says that the move deletes it from the service and from your other devices, and names the command in Finder that frees the space and keeps it. It also warns, as the app's Trash sheet does, before a part of macOS, an app or an app's data, and before a worktree with changes that are not committed.
 
@@ -63,7 +63,7 @@ The hook asks for the budget when a session starts, so the answer is in the agen
 
 ## What you see in Scope
 
-Window > Agent Log in Scope lists what agents asked and what they were told, and every proposal with who decided it. The connector writes the log to `~/Library/Application Support/Scope/agent-log.jsonl`; Scope only reads it.
+Window > Agent Log in Scope leads with what agents wrote, then shows each agent's runs as sessions on a line of days. Choose a session to see what it asked before it wrote, against the budget you set, and what it left behind. You can tick what it left that could be cleared and move it to the Trash from there; nothing is ticked for you. A coding agent's worktree changed in the last seven days shows as a session too, marked as never asked, when the agent did not ask Scope. Window > Agent Log as List lists every entry, newest first, with who decided each proposal. The connector writes the log to `~/Library/Application Support/Scope/agent-log.jsonl`; Scope only reads it.
 
 ## What it never does
 

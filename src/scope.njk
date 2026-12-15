@@ -60,18 +60,24 @@ structuredData:
     </div>
   </div>
 
-  <section class="band" aria-labelledby="two-ways">
+  <section class="band" aria-labelledby="four-ways">
     <div class="wrap">
-      <h2 id="two-ways">Two ways to look</h2>
+      <h2 id="four-ways">Four ways to look</h2>
+      <p class="scope-intro">Switch with one click and keep your place, your selection and your filters. Choose the Modern look, the default, or the Classic look.</p>
       <div class="scope-pair">
         <figure>
           <img class="scope-shot" src="/assets/scope/3-types.png" alt="The Developer folder as a flat treemap coloured by file type" width="1440" height="900" loading="lazy">
-          <figcaption><strong>The flat map.</strong> A treemap in the classic SpaceMonger style: every folder a labelled rectangle sized by what it holds, its subfolders nested inside. Click to zoom in; the breadcrumb takes you back.</figcaption>
+          <figcaption><strong>The flat map.</strong> A treemap: every folder a rectangle sized by what it holds, its subfolders inside. Choose how many levels of folders it draws. Double-click to zoom in; the breadcrumb takes you back. The Classic look keeps the SpaceMonger style, with title strips and nested borders.</figcaption>
         </figure>
         <figure>
           <img class="scope-shot" src="/assets/scope/4-3d-types.png" alt="The same Developer folder as a 3D platter of blocks, coloured by file type" width="1440" height="900" loading="lazy">
-          <figcaption><strong>The 3D map.</strong> The same disk as a platter of blocks. Orbit, zoom and pan. Each block's height is its size, or its age. Switch with one click and keep your place, your selection and your filters.</figcaption>
+          <figcaption><strong>The 3D map.</strong> The same disk as a platter of blocks. Orbit, zoom and pan. Each block's height is its size, or its age.</figcaption>
         </figure>
+        <figure>
+          <img class="scope-shot" src="/assets/scope/9a-flow.png" alt="The Developer folder in Flow: who wrote it, what it is and whether it can come back, as three columns joined by ribbons" width="1440" height="900" loading="lazy">
+          <figcaption><strong>Flow.</strong> Who wrote each part of a folder, what it is and whether it can come back, as three columns joined by ribbons. Choose a bar to list what is in it.</figcaption>
+        </figure>
+        <p class="scope-noshot"><strong>List.</strong> The folder's entries in a table you can sort by name, kind, share or size.</p>
       </div>
     </div>
   </section>
@@ -88,11 +94,18 @@ structuredData:
         <li class="mode-growth"><strong>Growth</strong> shows what is growing now, while Scope watches the volume.</li>
         <li class="mode-origin"><strong>Origin</strong> groups the disk by the tool that wrote each folder: a coding agent, a model runner, a container engine, Xcode, a package manager, or you.</li>
       </ul>
-      <p class="scope-note">Filter by name, kind or age to see only the caches, the videos or the files older than a year. The sidebar lists every folder by size as an outline, and the Developer view lists your projects.</p>
+      <p class="scope-note">Filter by name, kind, age, the tool that wrote it or how it comes back, to see only the caches, the videos or the files older than a year. Or type what you want in plain words, such as "media older than a year" or "what coding agents left", and Scope sets the filters. The sidebar lists every folder by size as an outline, and the Developer view lists your projects.</p>
       <div class="scope-pair">
         <img class="scope-shot" src="/assets/scope/5-ages.png" alt="The volume coloured by age, from recent to years old" width="1440" height="900" loading="lazy">
         <img class="scope-shot" src="/assets/scope/8-filter.png" alt="The folder filter matching Developer, with the rest of the map dimmed" width="1440" height="900" loading="lazy">
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="inspector">
+    <div class="wrap scope-text">
+      <h2 id="inspector">The inspector</h2>
+      <p>The inspector beside the map says how much is free, when the disk will be full at the rate your saved scans show, and how much could come back, quickly and slowly. Select an entry and it says what wrote it, shows a preview, and says what clearing it would free and what getting it back would cost. Press Space to see any file in Quick Look, as in Finder.</p>
     </div>
   </section>
 
@@ -102,6 +115,7 @@ structuredData:
       <div class="scope-pair">
         <ul class="scope-list">
           <li><strong>Move to Trash</strong>, one entry or a selection of several, with Undo. The sheet names the path, the size and what the space comes back as, and warns before a part of macOS, an app, an app's data, a worktree with changes not yet committed, or a file that iCloud Drive, OneDrive or Dropbox syncs: moving a synced file to the Trash deletes it from the service and your other devices.</li>
+          <li><strong>Review and Clear</strong> lists everything you could clear, largest first, with nothing ticked. You tick what goes. Activity lists each move, and Put Back brings one back from the Trash, even after Scope has quit.</li>
           <li><strong>Empty What Scope Moved</strong> removes only what Scope moved there, after asking. Scope never deletes permanently without asking, and never what it did not move.</li>
           <li><strong>The tool's own command.</strong> Where the Trash is the wrong tool, such as an agent worktree or Docker's disk image, Scope shows the owning tool's clean-up command to copy. It never runs one.</li>
           <li><strong>Rescan Folder</strong> scans one folder again and updates every size above it. No full rescan after a clear-out.</li>
@@ -117,8 +131,10 @@ structuredData:
       <h2 id="keep">Keep it from filling again</h2>
       <ul class="scope-cards">
         <li><strong>Watch</strong> a volume and a menu bar item reads the free space and says when the disk will be full. Its menu lists the five fastest-growing folders with their rate. A notification warns when the forecast falls under your threshold, or when one file grows fast; choosing it opens Scope at the cause.</li>
-        <li><strong>Standing orders</strong> are rules you write once: agent worktrees not changed for 14 days with nothing left to commit, build output of projects not changed for 60 days, package folders of projects not changed for 90 days. A rule moves nothing on its own. The weekly review lists what the rules match, you approve, and one Undo puts it all back.</li>
+        <li><strong>Standing orders</strong> are rules you write once: agent worktrees not changed for 14 days with nothing left to commit, build output of projects not changed for 60 days, package folders of projects not changed for 90 days. A rule moves nothing on its own. The weekly review lists what the rules match, you approve, and one Undo puts it all back. Always Keep holds an entry out of the review until it changes.</li>
+        <li><strong>Week by week.</strong> Your saved scans give a forecast of when the disk will be full, and say when they are too few or too old to give one.</li>
         <li><strong>Low space.</strong> When free space falls under the figure you set, Scope lists the quickest space to get back from your last scan, cheapest way back first.</li>
+        <li><strong>Siri, Spotlight and Shortcuts</strong> can ask Scope how much you could clear, whether a job fits, and where the caches or the videos are. Each answer comes from your last scan, and none changes the disk.</li>
       </ul>
 
       <div class="scope-pair scope-pair-text">
@@ -147,6 +163,7 @@ structuredData:
         <li><strong>Colour by Change</strong> shows what grew since your last scan, so you see what an agent wrote overnight.</li>
         <li><strong>Every size says what clearing it frees</strong>: a store that hard-links or clones its files into ten projects counts once.</li>
         <li><strong>Empty What Scope Moved</strong> gives the space back without leaving Scope, and touches nothing else in the Trash.</li>
+        <li><strong>The Agent Log</strong> shows what each coding agent wrote, session by session, and what it left behind.</li>
       </ul>
       <img class="scope-shot scope-shot-after" src="/assets/scope/2-3d.png" alt="The whole volume as a 3D platter: Users as the tallest block beside Applications and Library, with the free space as a flat slab" width="1440" height="900" loading="lazy">
     </div>
