@@ -18,21 +18,21 @@ ayeo.io is the website for Compass, an open-source plugin for Claude Code. ayeo 
 
 The site must:
 
-- explain what Compass does and why it differs from one-workflow-for-everything setups;
+- explain what Compass does and who it is for;
 - get a convinced visitor to install it, or to read the code on GitHub;
 - publish PRFAQs (press release and external FAQ) for planned work, each with a status.
 
-Success means a visitor understands that Compass sets the process from an assessment of each change, and installs it.
+Success means a visitor understands that Compass leaves a record of each agent-written change that a reviewer can check, and installs it.
 
 ## Positioning
 
-Compass assesses each change by risk, familiarity, size and goal, then sets the process to match: what to write, what to check and when to ask a human. The judgement sits in one place, the assessment. Everything after it is deterministic, so the same assessment under the same policy always gives the same approach. People can argue with the policy rather than the agent.
+Compass 9 is acceptance-test-driven development for Claude Code, with a record a reviewer can check. It is for teams under change control. The agent proves each change with acceptance tests, a person approves each change, and Compass keeps a record of both in one file, `trail.md`. Every change owes the same evidence, whatever its size. Compass 7 and 8 set the process from an assessment of each change; 9.0.0 removed that.
 
 ayeo also works in public: it writes the press release before building a feature and publishes it with a status. Shelved posts stay up with a reason.
 
 ## Operating Context
 
-- Compass runs inside Claude Code. Install is two `/plugin` commands, then `/compass:assess "<change>"`. It needs Python 3.10 or later.
+- Compass runs inside Claude Code. Install is two `/plugin` commands, then `/compass:go "<change>"`. It needs Python 3.10 or later.
 - The source, docs and issues live at `github.com/ayeo-io/compass` (set in `src/_data/site.js`).
 - Compass sits alongside CI. It does not replace tests, linting or security scanning.
 - Each Compass issue leaves a record that another session or person can resume from: its documents under `docs/compass/<created>-<issue>/` and its evidence under `.compass/work/<issue>/`.
@@ -44,7 +44,7 @@ ayeo also works in public: it writes the press release before building a feature
 - No cookies, no tracking and no JavaScript framework.
 - `src/_headers` sets a strict Content Security Policy: scripts, styles, fonts and images must come from the site itself. One inline script in `src/_includes/base.njk` is allowed by hash, so changing it means updating the hash. Third-party fonts, scripts and embeds are not allowed without changing the policy.
 - Drafts (`draft: true`) show only when running locally and never deploy.
-- The home page assessment examples in `src/_data/assessments.js` are illustrative and must stay labelled as such. In a real project, the routing policy makes the call.
+- The command output on the home page is real output from the five-minute walkthrough in the Compass docs (`docs/five-minutes.md` in `ayeo-io/compass`). Keep it real and say where it is shortened.
 - Licence: Apache 2.0.
 
 ## Brand Commitments

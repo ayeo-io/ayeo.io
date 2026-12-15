@@ -2,7 +2,8 @@
 title: "Compass for GitHub Copilot"
 subtitle: "We're bringing Compass to GitHub Copilot, so your team can run changes through it in the Copilot app and the Copilot CLI."
 summary: "Planned: Compass as a GitHub Copilot plugin. Assess a change in Copilot, get the right amount of process, and ship with the same checks as on Claude Code."
-status: planned
+status: shelved
+statusUpdate: "Compass 9.0.0 supports Claude Code only. We did not build the Copilot plugin, and we are not building it now."
 faq:
   - q: "Who is this for?"
     a: "Teams whose coding agent is Copilot, and companies where Copilot, Claude Code and Codex are all in use on the same code."

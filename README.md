@@ -36,7 +36,6 @@ Don't delete shelved posts. Each status change is worth a commit, so the history
 
 ```
 src/index.njk               home page
-src/_data/assessments.js    the examples in the "pick a change" panel
 src/_data/site.js           site settings, including the Compass repo
 src/news/                   news posts (one Markdown file each)
 src/assets/css/site.css     all the styles, with the design tokens at the top

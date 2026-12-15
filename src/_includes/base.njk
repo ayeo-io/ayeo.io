@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = (title + " - ayeo") if title else "Compass for Claude Code: process that matches each change - ayeo" %}
+  {%- set pageTitle = (title + " - ayeo") if title else "Compass for Claude Code: agent-written changes with a record a reviewer can check - ayeo" %}
   {%- set pageDescription = summary or subtitle or site.description %}
   {%- set pageUrl = site.url + (canonicalPath or page.url) %}
   <title>{{ pageTitle }}</title>
@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
   <meta property="og:site_name" content="ayeo">
-  <meta property="og:title" content="{{ title or 'Compass for Claude Code: process that matches each change' }}">
+  <meta property="og:title" content="{{ title or 'Compass for Claude Code: agent-written changes with a record a reviewer can check' }}">
   <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:url" content="{{ pageUrl }}">
   <meta property="og:image" content="{{ site.url }}/assets/og.png">

@@ -2,8 +2,8 @@
 title: "Compass is coming to Codex"
 subtitle: "If your team writes code in Codex, you'll be able to run every change through Compass, the way Claude Code teams do today."
 summary: "Compass is coming to Codex. Assess a change, get the right amount of process, and ship with the same checks as on Claude Code. A source install is in 7.0.0."
-status: building
-statusUpdate: "You can install the Codex adapter today from a Compass 7.0.0 checkout. We haven't yet watched a full change go from assess to ship in a native Codex session, and nobody outside ayeo has shipped one. Until then, treat it as a preview."
+status: shelved
+statusUpdate: "Compass 9.0.0 supports Claude Code only. The Codex adapter stays in Compass 8.x, which gets security fixes only, for 90 days after 9.0.0. The rest of this post describes Compass 7 and 8."
 faq:
   - q: "Who is this for?"
     a: "Teams that work in Codex. Also teams where some people use Codex and some use Claude Code on the same repository, and want one way of working."

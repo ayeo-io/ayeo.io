@@ -16,18 +16,15 @@ summary: Compass runs on your machine and sends no data to ayeo. This page lists
       <p>Nothing. Compass is an open-source plugin for Claude Code. It runs locally with your own permissions. There is no ayeo account, server or telemetry.</p>
   
       <h2>When Compass reaches the network</h2>
-      <p>Compass reaches the network only when you ask for it, in these cases:</p>
+      <p>Compass fetches nothing and writes nothing to GitHub. It reaches the network only when you ask for it, in these cases:</p>
       <ul>
-        <li>It fetches a brief you name over HTTPS, with <code>compass intent ingest --from &lt;url&gt;</code>. It refuses any scheme but <code>https</code>.</li>
-        <li>It fetches a git parent that <code>extends:</code> names in your project's <code>compass.yml</code>, for one pinned commit.</li>
-        <li>It sends your delivery record to a git repository you configure, with <code>compass record sync</code>. It redacts credentials first.</li>
-        <li>It starts Claude Code sessions with <code>compass run</code>. Those sessions send their prompts through Claude Code, as any session does.</li>
-        <li>It writes labels and comments to a linked GitHub issue with <code>gh</code>, only when you turn on <code>github_labels</code>.</li>
+        <li>It sends your delivery record to a git repository, with <code>compass record sync</code>, only when your project's <code>compass.yml</code> names one. It redacts credentials first.</li>
+        <li>It reads one pull request and its reviews with <code>gh</code>, under your own login, when you run <code>compass issue link set --pr</code>. Of a review it reads who approved and when, and never its text.</li>
       </ul>
-  
+
       <h2>What Compass reads on your machine</h2>
-      <p>When a quick fix finishes, Compass reads the current Claude Code session's own transcript. It keeps only token counts, model names and times. It keeps them on your machine.</p>
-  
+      <p>Compass reads the files of your repository and runs your test command there. It does not read the Claude Code session's transcript. Its hook uses the transcript's location only to stop the agent's tools reading it.</p>
+
       <h2>Other services you connect</h2>
       <p>Claude Code, GitHub, your git remote and any other service you connect to Compass handle your data under their own policies. ayeo does not control them.</p>
   

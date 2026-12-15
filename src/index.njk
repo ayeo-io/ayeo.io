@@ -1,25 +1,30 @@
 ---
 layout: base.njk
 bodyClass: home
-scripts: ["/assets/js/explainers.js"]
 ---
 <section class="hero" id="compass">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="product">{% include "mark-compass.njk" %} <span>Compass<span class="from">, from ayeo</span></span></p>
-      <h1>Enough process for the work at hand. No&nbsp;more.</h1>
-      <p class="lede">Spec-driven development gives every change the same process. Changing a label on a website gets the same spec, plan and review as moving to a new payments provider.</p>
-      <p class="lede">Compass is an open-source plugin for <a href="https://claude.com/product/claude-code">Claude Code</a>. It assesses each change by risk, familiarity, size and goal, then picks an approach to match: what to write, what to check, and when to ask a human.</p>
+      <h1>Agent-written changes, with a record a reviewer can check.</h1>
+      <p class="lede">Compass is an open-source plugin for <a href="https://claude.com/product/claude-code">Claude Code</a>. The agent proves each change with acceptance tests. A person approves each change. Compass keeps a record of both.</p>
+      <p class="lede">It is for teams under change control that want to give code changes to an AI agent and still show a reviewer or an auditor what happened.</p>
       <p class="actions">
         <a class="button" href="#install">Install Compass</a>
         <a class="button quiet" href="{{ site.compass.url }}">Read the code on GitHub</a>
       </p>
       <p class="small facts"><a href="{{ site.compass.url }}/releases/tag/v{{ site.compass.version }}">Compass {{ site.compass.version }}</a>, released {{ site.compass.released }}. Free and open source under the <a href="{{ site.compass.url }}/blob/main/LICENSE">{{ site.compass.licence }} licence</a>.</p>
     </div>
-    <figure class="instrument" data-fig="assess">
-      <div class="inst-head"><figcaption class="cap">One change, read four ways</figcaption><div class="inst-ctl"><input type="range" id="scrub-assess" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 400" role="img" aria-label="Animated: a change is scored on risk, familiarity, size and goal, and the approach Regular is chosen."></svg>
-      <p class="inst-note">Illustrative assessment, in the words Compass uses. <code>RP-SHAPE-005</code> is the ID of the policy rule that picks the approach.</p>
+    <figure class="instrument">
+      <div class="inst-head"><figcaption class="cap">One command proves the change, then waits for a person</figcaption></div>
+      <pre class="output"><code>$ compass quick-fix finish -m "Fix the misspelled invalid-token message (#42)" -- python3 -m pytest -q
+compass quick-fix finish: 'fix-token-message' checked. Nothing is committed.
+  red      : the tests fail on the base commit 956a3fbc (exit 1), with 1 test file(s) of the change
+  green    : the tests pass on the working tree
+  scenarios: TRC-001
+  files    : 3 traced from git
+next: stop and ask the person to type /compass:approve 1 (the ship approval). Nothing else to run until then. After the approval, run the same finish again: it commits.</code></pre>
+      <p class="inst-note">Real output, from the <a href="https://docs.ayeo.io/compass/five-minutes/">five-minute walkthrough</a> in the Compass docs. Red is the test run that fails without the change. Green is the run that passes with it.</p>
     </figure>
   </div>
 </section>
@@ -27,12 +32,11 @@ scripts: ["/assets/js/explainers.js"]
 <nav class="page-nav" aria-label="On this page">
   <div class="wrap">
     <ol class="chapters">
-      <li><a href="#assess">Reading the change</a></li>
-      <li><a href="#space">Typo or auth change</a></li>
-      <li><a href="#stages">Same stages, different depth</a></li>
-      <li><a href="#guardrails">Rules and good practice</a></li>
-      <li><a href="#policy">Your team's rules</a></li>
       <li><a href="#record">The record</a></li>
+      <li><a href="#change">Two commands</a></li>
+      <li><a href="#guardrails">The rules</a></li>
+      <li><a href="#control">A person stays in control</a></li>
+      <li><a href="#limits">What Compass does not do</a></li>
     </ol>
   </div>
 </nav>
@@ -41,139 +45,162 @@ scripts: ["/assets/js/explainers.js"]
   <div class="wrap two-col">
     <div>
       <h2>What engineering leaders can rely on</h2>
-      <p>Compass gives a team one set of rules for how agents work. The rules live in the repository, next to the code they govern.</p>
+      <p>ISO 27001 and SOC 2 both expect each change to be authorised and traceable. Compass keeps the records such a process reads. It has not been checked against a specific audit.</p>
     </div>
     <dl class="controls">
       <div>
-        <dt>A person signs off on the irreversible</dt>
-        <dd>Work that is hard to undo, such as auth, payments, personal data and migrations, waits for a named person to approve it. This guardrail is locked: no setting or unlock removes it.</dd>
+        <dt>A person approves each change</dt>
+        <dd>A person types <code>/compass:approve</code>, or approves the pull request as someone other than its author. An agent cannot run <code>/compass:approve</code>.</dd>
       </div>
       <div>
-        <dt>The same change gets the same process</dt>
-        <dd>The process comes from your policy, not from the agent. Each repository can extend a shared policy, and <code>compass policy diff</code> shows what a policy change allows or refuses.</dd>
+        <dt>An approval covers what the person saw</dt>
+        <dd>The approval holds a digest of the code and the tests. When they change afterwards, Compass asks again.</dd>
       </div>
       <div>
-        <dt>Every change can be audited</dt>
-        <dd>Each change keeps its documents, approvals and test evidence in the repository. An approval records who approved, in what role and when.</dd>
+        <dt>Every change can be checked</dt>
+        <dd>Each change ships with one file, <code>trail.md</code>, that names its evidence files with SHA-256 digests. A reviewer checks it with <code>sha256sum</code>, without Compass installed.</dd>
       </div>
       <div>
         <dt>Try it before you enforce it</dt>
-        <dd>With <code>adoption: advisory</code>, a failed check is reported but does not block, so a team can try Compass without slowing delivery. <code>autonomy</code> sets how often a session stops for a person.</dd>
+        <dd>With <code>adoption: advisory</code>, a failed check is reported but does not block. <code>autonomy</code> sets how often a session stops for a person.</dd>
       </div>
     </dl>
   </div>
 </section>
 
-<section class="chapter" id="assess">
+<section class="chapter" id="record">
   <div class="wrap chapter-grid">
     <div class="chapter-copy">
       <p class="num">1</p>
-      <h2>Compass reads the change before it plans the work</h2>
-      <p>Before Compass does anything else, it asks four questions about the change. What happens if this goes wrong? Is the affected code understood? How much delivery work is involved? What outcome is wanted?</p>
-      <p>The answers are words, not numbers. Risk runs from <code>trivial</code> to <code>critical</code>. Familiarity says whether the code is new, or existing code with or without scenarios: Given/When/Then tests that describe what it does now. Size runs from <code>atomic</code> to <code>product</code>. Goal is <code>delivery</code> or <code>exploration</code>.</p>
-      <p>This is the only place judgement enters. A person, or the agent, answers the four questions. Everything after that is computed, and the answers are written into the record so anyone can see what the process was built from.</p>
+      <h2>Each change leaves a record that a reviewer can check</h2>
+      <p>Each change leaves one plain file, <code>trail.md</code>, with six sections: who asked, what was agreed, the red for each scenario, the green, who approved and by what authority, and what shipped.</p>
+      <p>The record ships in the same commit as the code. Each section names its evidence files with a SHA-256 digest, so a reviewer checks the trail from the repository root with one command.</p>
+      <p>The check proves that the files match their digests. It does not prove that the trail's prose is true.</p>
     </div>
-    <figure class="instrument" data-fig="dims">
-      <div class="inst-head"><figcaption class="cap">The four dimensions and their words</figcaption><div class="inst-ctl"><input type="range" id="scrub-dims" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 510" role="img" aria-label="Animated: risk, size and goal draw in as scales of words, with the direction that counts as tighter. Familiarity is drawn as three small graphs of what the code does. For new code the curve is drawn fresh. For existing code with no scenarios, many possible curves fit and keep moving. For existing code with scenarios, the scenario points land on the graph and the curves collapse to the one they pin. An arrow labelled behavior-mapping links the no-scenarios graph to the with-scenarios graph."></svg>
-      <p class="inst-note">Risk and size are ordered: a higher word means a tighter process. Familiarity and goal are plain choices.</p>
+    <figure class="instrument">
+      <div class="inst-head"><figcaption class="cap">The six sections of trail.md, and the check</figcaption></div>
+      <pre class="output"><code>## 1. Who asked
+## 2. What was agreed
+## 3. Red, for each scenario
+## 4. Green
+## 5. Who approved, and by what authority
+## 6. What shipped
+
+$ grep -E '^[0-9a-f]{64}  ' .compass/work/fix-token-message/trail.md | sha256sum -c --quiet -
+sha256sum: WARNING: 1 computed checksum did NOT match
+app/auth.py: FAILED</code></pre>
+      <p class="inst-note">The second half shows the check after someone changed <code>app/auth.py</code> without a new record. With no change, the command prints nothing and exits 0.</p>
     </figure>
   </div>
 </section>
 
-<section class="chapter tinted" id="space">
+<section class="chapter tinted" id="change">
   <div class="wrap chapter-grid flip">
     <div class="chapter-copy">
       <p class="num">2</p>
-      <h2>A typo and an auth change get different processes</h2>
-      <p>Put size along one axis and risk along the other and every change is a point. The shipped policy divides that plane into three approaches. Small and contained is a <strong>quick fix</strong>. Medium is <strong>regular</strong>, the default approach. Large work is <strong>full</strong>.</p>
-      <p>Some rules set a minimum approach, whatever the size. Compass calls them floors. A <code>critical</code> risk forces full. So does a label like <code>auth</code>, <code>payments</code> or <code>migrations</code>: domain risk overrides size, and a one-line auth change is not small.</p>
-      <p>A hotfix and a spike sit outside this plane. A live defect that is small enough gets reproduced and fixed first. Exploration gets a time box and ships nothing directly.</p>
+      <h2>A change takes two commands</h2>
+      <p>You describe the work with <code>/compass:go</code>. The session then does four things:</p>
+      <ol>
+        <li>It opens an issue with <code>compass quick-fix start</code>. This records the request and who asked.</li>
+        <li>It writes the scenarios, the tests and the code.</li>
+        <li>It runs <code>compass quick-fix finish</code>. This shows that the tests fail without the change and pass with it, then asks for your approval.</li>
+        <li>After you approve, it commits the change and its record on a branch.</li>
+      </ol>
+      <p>Compass writes the record itself. The session does no bookkeeping between the two commands.</p>
     </div>
-    <figure class="instrument" data-fig="plane">
-      <div class="inst-head"><figcaption class="cap">Size against risk, with the shipped approaches</figcaption><div class="inst-ctl"><input type="range" id="scrub-plane" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 440" role="img" aria-label="Animated: a grid of size by risk fills with three regions, three example changes land in them, and an auth-labelled change is lifted from quick fix to full by a floor rule."></svg>
-      <p class="inst-note">Two of the four dimensions. Familiarity adds a floor of its own: on a medium or larger change to existing code with no scenarios, Compass writes the scenarios before the code changes.</p>
+    <figure class="instrument">
+      <div class="inst-head"><figcaption class="cap">After the approval, the same command commits</figcaption></div>
+      <pre class="output"><code>compass quick-fix finish: 'fix-token-message' checked and committed.
+  records  : the red and the green already cover these files
+  scenarios: TRC-001
+  commit   : 789b981 "Fix the misspelled invalid-token message (#42)" by Dana Lee, on branch fix-token-message (new)
+  committed: 13 file(s): 2 of the change, 11 of the record (.compass/ and docs/compass/, as intended)
+  tree     : working tree clean
+done: nothing more to run for this issue, before or after the merge.</code></pre>
+      <p class="inst-note">Real output, from the same walkthrough. The last line is shortened. You open the pull request and merge it as for any change.</p>
     </figure>
   </div>
 </section>
 
-<section class="chapter" id="stages">
+<section class="chapter" id="guardrails">
   <div class="wrap chapter-grid">
     <div class="chapter-copy">
       <p class="num">3</p>
-      <h2>The same stages every time, at a different depth</h2>
-      <p>Every change goes through the same eight stages: assess, define, refine, plan, breakdown, implement, verify, ship. What the approach changes is how deep each stage goes. A stage can be <code>thorough</code>, <code>lightweight</code> or <code>collapsed</code>, which cuts it to one line, such as a plan that names the file to edit. Breakdown either splits the work across agents (<code>multiagent</code>) or is <code>skipped</code>.</p>
-      <p>A quick fix collapses refine and plan, skips breakdown and keeps verify light: one acceptance criterion, a focused change, and evidence that it works. A full approach runs every stage thoroughly and may split the work across several agents in parallel.</p>
-      <p>The stages stay recognisable whatever the depth, so a reviewer always knows where a piece of work is and what comes next.</p>
+      <h2>Five rules apply to every change that ships code</h2>
+      <p>Compass calls them guardrails. A guardrail is cleared only with evidence, and under enforced adoption <code>compass check</code> fails on a breach.</p>
+      <ol>
+        <li>A test that fails without the change.</li>
+        <li>Acceptance criteria before code.</li>
+        <li>Code traced to a criterion.</li>
+        <li>Typed evidence, not a written claim.</li>
+        <li>A person's approval for a change labelled <code>auth</code>, <code>payments</code>, <code>personal-data</code> or <code>migrations</code>.</li>
+      </ol>
+      <p>Every change owes the same evidence, whatever its size. The same assessment and settings give the same evidence each time. A project adds its own checks and settings in one file, <code>compass.yml</code>.</p>
     </div>
-    <figure class="instrument" data-fig="stages">
-      <div class="inst-head"><figcaption class="cap">How deep each stage goes</figcaption><div class="inst-ctl"><input type="range" id="scrub-stages" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 340" role="img" aria-label="Animated: eight stage bars change height as the approach moves from quick fix to regular to full."></svg>
-      <div class="chips" role="group" aria-label="Pick an approach">
-        <button type="button" data-approach="quick">Quick fix</button>
-        <button type="button" data-approach="regular" aria-pressed="true">Regular</button>
-        <button type="button" data-approach="full">Full</button>
-      </div>
-      <p class="inst-note">Depths from the shipped default policy in Compass 7.0.0. Your policy can change them, and <code>compass approach evaluate --verbose</code> prints the ones in force.</p>
+    <figure class="instrument">
+      <div class="inst-head"><figcaption class="cap">What one change owes</figcaption></div>
+      <pre class="output"><code>$ compass approach show --issue fix-token-message
+Approach: delivery (risk contained, familiarity brownfield-mapped, size small) - does not stop to wait for you
+Evidence: request, scenarios, red-before-green, suite-green, correctness, governance, traceability, ship-approval
+Writes: .compass/work/fix-token-message/ and docs/compass/2026-11-10-fix-token-message/
+
+$ compass check
+PASS - 12 check(s) passed, 13 had nothing to check on 'fix-token-message' (delivery)
+[mode: enforced]</code></pre>
+      <p class="inst-note">Real output, from the same walkthrough. <code>compass check</code> reads the records on disk, not the chat.</p>
     </figure>
   </div>
 </section>
 
-<section class="chapter tinted" id="guardrails">
+<section class="chapter tinted" id="control">
   <div class="wrap chapter-grid flip">
     <div class="chapter-copy">
       <p class="num">4</p>
-      <h2>Hard rules stop the work. Good practice guides it.</h2>
-      <p>Compass separates two things that process frameworks often confuse. <strong>Guardrails</strong> are few, hard and checkable. A guardrail is cleared only with evidence, and a breach stops the work. <strong>Strategies</strong> are strong defaults, like BDD, TDD and decision records, that apply when they add value and never block on their own.</p>
-      <dl class="rules">
-        <dt>The five default guardrails</dt>
-        <dd><code>G1</code> Tested before it lands. <code>G2</code> Acceptance defined before it is built. <code>G3</code> Traceability holds. <code>G4</code> Evidence, not assertion. <code>G5</code> A human signs off on the irreversible.</dd>
-      </dl>
-      <dl class="rules soft">
-        <dt>Strategies</dt>
-        <dd>Behaviour specs in Gherkin, red-then-green tests, architecture decision records, visual architecture models. Assessed at verify. They never block.</dd>
-      </dl>
+      <h2>A person stays in control</h2>
+      <ul>
+        <li><strong>A person approves each change.</strong> You type <code>/compass:approve</code> or <code>/compass:reject</code> in the same session, or you approve the pull request.</li>
+        <li><strong>An approval covers what you saw.</strong> When the code or the tests change afterwards, the check fails until you approve the new state.</li>
+        <li><strong>Sensitive work gets an earlier approval.</strong> For a change labelled <code>auth</code>, <code>payments</code>, <code>personal-data</code> or <code>migrations</code>, or with critical risk, a person approves the scenarios before any code edit.</li>
+        <li><strong>You can delegate.</strong> <code>/compass:delegate</code> lets an agent approve for you, within bounds you set, until <code>/compass:revoke</code> ends it.</li>
+      </ul>
     </div>
-    <figure class="instrument" data-fig="guard">
-      <div class="inst-head"><figcaption class="cap">A change travelling to ship</figcaption><div class="inst-ctl"><input type="range" id="scrub-guard" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 360" role="img" aria-label="Animated: a change moves left to right, passes through dotted strategy lines, and stops at each solid guardrail until evidence opens it."></svg>
-      <p class="inst-note">Solid lines block until evidence opens them. Dotted lines guide and are assessed at verify.</p>
+    <figure class="instrument">
+      <div class="inst-head"><figcaption class="cap">The change moved after the approval, so the check fails</figcaption></div>
+      <pre class="output"><code>$ compass check
+FAIL - 1 of 12 check(s) failed, 13 had nothing to check on 'fix-token-message' (delivery)
+[mode: enforced]
+
+FAIL ship-approval-present: EV-SHIP-APPROVAL-1 was given for an earlier state of the change
+     fix: Run `compass issue link set --pr &lt;n&gt;` once merged, or `compass evidence request --ship`.</code></pre>
+      <p class="inst-note">Real output, from the same walkthrough, with the digest left out of the failing line. The first approval stays on record.</p>
     </figure>
   </div>
 </section>
 
-<section class="chapter" id="policy">
-  <div class="wrap chapter-grid">
-    <div class="chapter-copy">
-      <p class="num">5</p>
-      <h2>Your team sets the rules, in one file</h2>
-      <p>A payments team and an early-stage startup need different processes. The shipped default is a starting point. A team changes it in one file, <code>compass.yml</code>, and Compass shows whether each change makes the rules stricter or weaker.</p>
-      <p>Everything after the assessment is computed, not judged. The same four answers under the same policy produce the same approach, every time. So when a change gets a heavier process than you expected, you argue with the policy, not with the agent.</p>
-      <p>Some guardrails are locked. A team can add to them and can tighten them, but loosening one needs a recorded waiver, and human sign-off on the irreversible cannot be switched off at all.</p>
+<section class="section" id="limits">
+  <div class="wrap two-col">
+    <div>
+      <h2>What Compass does not do</h2>
+      <p>The <a href="https://docs.ayeo.io/compass/safety-contract/">safety contract</a> lists what Compass guarantees and what it cannot see.</p>
     </div>
-    <figure class="instrument" data-fig="policy">
-      <div class="inst-head"><figcaption class="cap">One line in compass.yml, and what it does to the plane</figcaption><div class="inst-ctl"><input type="range" id="scrub-policy" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 420" role="img" aria-label="Animated: a floor rule for the billing label is typed into compass.yml; a billing change jumps from quick fix to full; three runs of the same assessment give the same answer."></svg>
-      <p class="inst-note"><code>compass policy diff</code> compares two configurations and lists what one accepts that the other does not.</p>
-    </figure>
-  </div>
-</section>
-
-<section class="chapter tinted" id="record">
-  <div class="wrap chapter-grid flip">
-    <div class="chapter-copy">
-      <p class="num">6</p>
-      <h2>Anyone can see what was done and why</h2>
-      <p>As the stages run, Compass writes the issue's documents into <code>docs/compass/</code> and its manifest and evidence into <code>.compass/work/</code>. The record holds the decision, the approach including what was left out and why, only the documents the work justified, and the evidence behind each check.</p>
-      <p>That record is enough for another session, or another person, to pick the work up without the chat history. <code>compass board render</code> shows every issue on one page, with a lane for each stage.</p>
-      <p>Compass is built with Compass. Every pull request to it must pass <code>compass ci</code>, as its <a href="{{ site.compass.url }}/blob/main/CONTRIBUTING.md">contributing guide</a> says, and its <a href="{{ site.compass.url }}/tree/main/architecture/decisions">architecture decision records</a> are public.</p>
-    </div>
-    <figure class="instrument" data-fig="record">
-      <div class="inst-head"><figcaption class="cap">The record growing as the stages pass</figcaption><div class="inst-ctl"><input type="range" id="scrub-record" min="0" max="1000" value="1000" aria-label="Scrub the animation"><button class="replay" type="button">Replay</button></div></div>
-      <svg viewBox="0 0 720 440" role="img" aria-label="Animated: eight stage markers light in turn while the files of the issue's record appear beneath them."></svg>
-      <p class="inst-note">File names from the <a href="{{ site.compass.url }}/tree/main/examples/feature-api-change/docs/compass/2026-04-21-rate-limit-search-endpoint">rate-limit example</a> in the Compass repository. Open it to read the real documents.</p>
-    </figure>
+    <dl class="controls">
+      <div>
+        <dt>It does not show the order of the work</dt>
+        <dd>It shows that the tests fail without the change. It does not show that a test was written before the code.</dd>
+      </div>
+      <div>
+        <dt>It does not check who the requester is</dt>
+        <dd>The session records that claim.</dd>
+      </div>
+      <div>
+        <dt>It does not replace your CI</dt>
+        <dd>Your CI still does the tests, linting, security scanning, builds and deployment checks.</dd>
+      </div>
+      <div>
+        <dt>It does not stop a program that runs as your own user account</dt>
+        <dd>Its hooks check the tool calls of a Claude Code session and nothing else.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
@@ -181,31 +208,17 @@ scripts: ["/assets/js/explainers.js"]
   <div class="wrap two-col">
     <div>
       <h2>Install it in Claude Code</h2>
-      <p>Run these two commands inside Claude Code. You need Python 3.10 or later. The default guardrails work straight away; project setup is optional.</p>
-      <p>Compass does nothing in a repository until someone runs a Compass command there. It works on your machine and reaches the network only when you ask it to.</p>
+      <p>Run these two commands inside Claude Code. You need Python 3.10 or later. The five guardrails work straight away; project setup is optional.</p>
+      <p>Compass works on your machine and in your repository. It fetches nothing and writes nothing to GitHub.</p>
     </div>
     <div class="code-stack">
       <div class="code"><code>/plugin marketplace add {{ site.compass.repo }}</code><button type="button" class="copy" data-copy="/plugin marketplace add {{ site.compass.repo }}">Copy</button></div>
       <div class="code"><code>/plugin install compass@compass</code><button type="button" class="copy" data-copy="/plugin install compass@compass">Copy</button></div>
       <p class="code-after">Then describe the work:</p>
-      <div class="code"><code>/compass:assess "Add rate limiting to the public API"</code><button type="button" class="copy" data-copy='/compass:assess "Add rate limiting to the public API"'>Copy</button></div>
-      <p class="code-after">Compass answers the four questions, then computes the approach from the policy:</p>
-      <pre class="output"><code>first approach  : regular  &lt;- RP-SHAPE-005 (The default working shape.)
-FINAL APPROACH  : regular
-policy rules fired: none
-parallel subtasks: up to 2 (a ceiling - breakdown sets the orchestration once the distribution map exists)
-per-stage weight:
-  assess     : thorough
-  define     : thorough
-  refine     : lightweight
-  plan       : thorough
-  breakdown  : multiagent
-  implement  : thorough
-  verify     : thorough
-  ship       : thorough
-gate set        : verify.correctness, verify.governance, verify.traceability, verify.regression, verify.clarity, verify.security</code></pre>
-      <p class="small">Real output of <code>compass approach evaluate --verbose</code> from Compass 7.0.0, for the assessment in the hero figure. The lines that repeat the assessment and name the policy file are left out.</p>
-      <p class="small">Prefer source? <a href="{{ site.compass.url }}#start-here">Clone and install from GitHub</a>. Compass sits alongside your CI. It doesn't replace your tests, linting or security scanning.</p>
+      <div class="code"><code>/compass:go "Add rate limiting to the public API"</code><button type="button" class="copy" data-copy='/compass:go "Add rate limiting to the public API"'>Copy</button></div>
+      <p class="code-after">When the session asks, read the change and answer in the same session:</p>
+      <div class="code"><code>/compass:approve</code><button type="button" class="copy" data-copy="/compass:approve">Copy</button></div>
+      <p class="small">The <a href="https://docs.ayeo.io/compass/five-minutes/">five-minute walkthrough</a> takes one change from the request to the commit. Coming from Compass 8.x? Read the <a href="https://docs.ayeo.io/compass/upgrade-9-0-0/">upgrade guide</a>.</p>
       <p class="visually-hidden" aria-live="polite" data-copy-status></p>
     </div>
   </div>

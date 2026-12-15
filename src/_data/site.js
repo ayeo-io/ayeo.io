@@ -3,7 +3,7 @@ export default {
   name: "ayeo",
   url: "https://ayeo.io",
   description:
-    "Compass is an open-source plugin for Claude Code. Spec-driven development gives every change the same process. Compass gives each change the process it needs and no more.",
+    "Compass is an open-source plugin for Claude Code. The agent proves each change with acceptance tests, a person approves it, and Compass keeps a record a reviewer can check.",
   githubOrg: "https://github.com/ayeo-io",
   compass: {
     repo: "ayeo-io/compass",
@@ -12,8 +12,8 @@ export default {
     },
     licence: "Apache 2.0",
     // Update both on each Compass release; the home page links to the release notes.
-    version: "7.0.0",
-    released: "20 October 2026",
+    version: "9.0.1",
+    released: "14 November 2026",
   },
   scope: {
     appStore: "https://apps.apple.com/app/id6830725423",
