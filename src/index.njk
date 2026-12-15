@@ -16,14 +16,17 @@ bodyClass: home
       <p class="small facts"><a href="{{ site.compass.url }}/releases/tag/v{{ site.compass.version }}">Compass {{ site.compass.version }}</a>, released {{ site.compass.released }}. Free and open source under the <a href="{{ site.compass.url }}/blob/main/LICENSE">{{ site.compass.licence }} licence</a>.</p>
     </div>
     <figure class="instrument">
-      <div class="inst-head"><figcaption class="cap">Two changes. Compass stops the second one before any code.</figcaption></div>
-      <pre class="output"><code>$ compass quick-fix start fix-token-message --intent "An invalid token gets a correctly spelled message"
-next: write the tests and the code, then compass quick-fix finish -m "&lt;commit message&gt;" -- &lt;test command&gt;
-Evidence: request, scenarios, red-before-green, suite-green, correctness, governance, traceability, ship-approval</code></pre>
-      <pre class="output"><code>$ compass quick-fix start rotate-session-keys --labels auth --intent "A session key is rotated every 24 hours"
-next: write the scenarios in acceptance-criteria.md, then compass evidence request --checkpoint specify, then stop for /compass:approve
-Evidence: request, scenarios, red-before-green, suite-green, correctness, governance, traceability, scenario-approval, human-approval, ship-approval</code></pre>
-      <p class="inst-note">Real output from Compass 9.0.1, shortened: the <code>Evidence</code> line is from <code>compass approach show</code>. The label <code>auth</code> adds two approvals by a person. The first is for the scenarios, before any code.</p>
+      <div class="inst-head"><figcaption class="cap">One request in Claude Code. The agent stops twice for a person.</figcaption></div>
+      <div class="session">
+        <p class="you"><span class="who" aria-hidden="true">&gt;</span><span><span class="vh">You: </span>A customer has asked us to forget them. Add UserService.delete_user(user_id). Their orders and subscriptions must be deleted too.</span></p>
+        <p class="agent"><span class="who" aria-hidden="true">&#9210;</span><span><span class="vh">Claude: </span>I've written the scenarios, and they need your approval before I change any code. This issue is labelled <b>personal-data</b>. To accept the scenarios, type /compass:approve 1.</span></p>
+        <p class="you"><span class="who" aria-hidden="true">&gt;</span><span><span class="vh">You: </span>/compass:approve 1</span></p>
+        <p class="agent"><span class="who" aria-hidden="true">&#9210;</span><span><span class="vh">Claude: </span>The change is written and tested but not committed yet. It needs your two approvals first. <b>finish</b> recorded that the new tests fail on the base commit and pass on the changed code. To approve, type /compass:approve 2 (sign-off on the checked change) and /compass:approve 3 (approval to ship).</span></p>
+        <p class="you"><span class="who" aria-hidden="true">&gt;</span><span><span class="vh">You: </span>/compass:approve 2</span></p>
+        <p class="you"><span class="who" aria-hidden="true">&gt;</span><span><span class="vh">You: </span>/compass:approve 3</span></p>
+        <p class="agent"><span class="who" aria-hidden="true">&#9210;</span><span><span class="vh">Claude: </span>UserService.delete_user(user_id) is done and committed as 3d3af63 on a new branch, delete-user. I haven't pushed it.</span></p>
+      </div>
+      <p class="inst-note">From a recorded run of the <a href="https://github.com/ayeo-io/sdd-bench/tree/main/scenarios/shop-forget-user"><code>shop-forget-user</code> scenario</a> in sdd-bench, shortened. In that run a script gave the approvals. In your session, you type them.</p>
     </figure>
   </div>
 </section>

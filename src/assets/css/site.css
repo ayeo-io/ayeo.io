@@ -634,3 +634,13 @@ svg text { font-size: 14px; }
 .scope-crumb { margin: 0 0 1rem; font-size: var(--step--1); }
 .scope-doc h1 { font-size: var(--step-3); }
 .scope-doc .prose { overflow-wrap: anywhere; }
+
+/* A Claude Code session in the instrument: the person's lines and the agent's replies */
+.session { background: var(--panel-2); border: 1px solid var(--panel-rule); border-radius: var(--radius); padding: 0.9rem 1rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.6; color: var(--panel-text); overflow-wrap: anywhere; }
+.session p { margin: 0; display: grid; grid-template-columns: 1.3rem 1fr; }
+.session p + p { margin-top: 0.7rem; }
+.session .you + .you { margin-top: 0.15rem; }
+.session .you { color: var(--panel-muted); }
+.session .agent .who { color: var(--needle); }
+.session b { font-weight: 600; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
